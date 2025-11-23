@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas List Builder</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    h1 {
+      text-align: center;
+    }
+    .item {
+      border: 1px solid #ddd;
+      padding: 0.5rem;
+      border-radius: 8px;
+      margin: 0.5rem 0;
+      word-break: break-all;
+    }
+    #list {
+      margin-top: 1rem;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Christmas List</h1>
+
+  <label>Item Name:</label><br />
+  <input id="itemName" type="text" placeholder="e.g. Warm Socks" style="width:100%; padding:0.5rem" />
+  <br /><br />
+
+  <label>Item Link:</label><br />
+  <input id="itemLink" type="url" placeholder="https://example.com" style="width:100%; padding:0.5rem" />
+  <br /><br />
+
+  <button onclick="addItem()">Add to List</button>
+
+  <div id="list"></div>
+
+  <script>
+    function addItem() {
+      const name = document.getElementById("itemName").value.trim();
+      const link = document.getElementById("itemLink").value.trim();
+
+      if (!name || !link) {
+        alert("Please enter both a name and a link.");
+        return;
+      }
+
+      const container = document.getElementById("list");
+
+      const item = document.createElement("div");
+      item.className = "item";
+      item.innerHTML = `<strong>${name}</strong><br><a href="${link}" target="_blank">${link}</a>`;
+
+      container.appendChild(item);
+
+      document.getElementById("itemName").value = "";
+      document.getElementById("itemLink").value = "";
+    }
+  </script>
+</body>
+</html>
